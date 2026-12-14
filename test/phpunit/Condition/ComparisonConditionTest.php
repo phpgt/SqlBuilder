@@ -9,6 +9,14 @@ use GT\SqlBuilder\Condition\LessThan;
 use PHPUnit\Framework\TestCase;
 
 class ComparisonConditionTest extends TestCase {
+	public function testSqlValueFormatterUsesSqlNullKeyword():void {
+		$formatter = new class {
+			use \GT\SqlBuilder\Condition\SqlValueFormatter;
+			public function nullLiteral():string { return $this->formatValue(null); }
+		};
+		self::assertSame("null", $formatter->nullLiteral());
+	}
+
 	public function testEquals():void {
 		$sut = new Equals("score", 42);
 		self::assertSame("score = 42", $sut->getCondition());
